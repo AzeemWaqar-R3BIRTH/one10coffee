@@ -33,7 +33,7 @@ export function ChaptersTop() {
                   Why Does a Destination Built for Karachi Sit Quiet Behind 72 Followers?
                 </h1>
                 <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-700">
-                  A cafe is never just a counter for coffee and food. It is a social environment, an atmosphere and a brand guests actively want to revisit. Right now, uncaptured Karachi search demand, month long Instagram silence and the absence of a standalone menu site leak footfall before opening week momentum even begins.
+                  A cafe is never just a counter for coffee and food. It is a social environment, an atmosphere and a brand guests actively want to revisit. Right now, uncaptured Karachi search demand, month long Instagram silence and the absence of a standalone menu site leak footfall and leave early launch momentum weak before doors even open.
                 </p>
               </div>
 
@@ -347,7 +347,7 @@ export function ChaptersTop() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-zinc-700 lg:col-span-4">
-              Aspirational references highlight hospitality craft and specialty coffee cues, while direct category benchmarks map local Search and routine demand in Karachi.
+              Selected Karachi benchmarks highlight signature food craft, curated dining ambience and contemporary beverage storytelling without imitating competitor identities.
             </p>
           </div>
 
@@ -413,7 +413,7 @@ export function ChaptersTop() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-700 pb-3">
                   <span className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#F97316]">
-                    06 · One 10 Cafe Strategic Edge
+                    04 · One 10 Cafe Strategic Edge
                   </span>
                   <span className="font-mono-tabular text-[11px] uppercase text-zinc-400">
                     Karachi Market Whitespace

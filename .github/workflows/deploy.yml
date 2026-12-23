@@ -31,13 +31,16 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci --legacy-peer-deps
+            npm ci --legacy-peer-deps || npm install --legacy-peer-deps
           else
             npm install --legacy-peer-deps
           fi
 
+      - name: Type check
+        run: npm run lint
+
       - name: Run unit tests
-        run: npx tsx --test src/utils/proposal.test.ts
+        run: npm exec -- tsx --test src/utils/proposal.test.ts
 
       - name: Build static bundle
         run: npm run build

@@ -203,21 +203,23 @@ function createRoundedBoardShape(width: number, depth: number, radius: number): 
   return s;
 }
 
-// Organic ribeye steak contour split cleanly at x = 0 so left & right halves fit seamlessly
+// Authentic asymmetric tapered Ribeye / Sirloin steak silhouette split cleanly at x = 0
 function createSteakHalfShape(side: 'left' | 'right'): THREE.Shape {
   const s = new THREE.Shape();
   if (side === 'left') {
-    s.moveTo(0, -0.62);
-    s.bezierCurveTo(-0.55, -0.66, -1.06, -0.44, -1.16, -0.08);
-    s.bezierCurveTo(-1.24, 0.28, -0.96, 0.68, -0.48, 0.68);
-    s.bezierCurveTo(-0.22, 0.68, -0.08, 0.62, 0, 0.6);
-    s.lineTo(0, -0.62);
+    s.moveTo(0, -0.42);
+    // Natural front waist curve tapering out to classic narrow steak tail on lower-left
+    s.bezierCurveTo(-0.34, -0.36, -0.78, -0.54, -1.16, -0.38);
+    s.bezierCurveTo(-1.38, -0.28, -1.42, -0.02, -1.24, 0.22);
+    s.bezierCurveTo(-1.04, 0.48, -0.62, 0.62, 0, 0.58);
+    s.lineTo(0, -0.42);
   } else {
-    s.moveTo(0, 0.6);
-    s.bezierCurveTo(0.26, 0.62, 0.64, 0.72, 0.96, 0.44);
-    s.bezierCurveTo(1.22, 0.2, 1.24, -0.32, 0.94, -0.54);
-    s.bezierCurveTo(0.62, -0.74, 0.24, -0.64, 0, -0.62);
-    s.lineTo(0, 0.6);
+    s.moveTo(0, 0.58);
+    // Broad plump ribeye cap lobe on upper-right tapering nicely around front loin corner
+    s.bezierCurveTo(0.42, 0.66, 0.88, 0.72, 1.16, 0.42);
+    s.bezierCurveTo(1.36, 0.2, 1.32, -0.22, 1.04, -0.44);
+    s.bezierCurveTo(0.76, -0.64, 0.34, -0.5, 0, -0.42);
+    s.lineTo(0, 0.58);
   }
   s.closePath();
   return s;
@@ -441,6 +443,11 @@ export function IntroStage3D({ onEnterProposal }: IntroStage3DProps) {
       roughness: 0.74,
       metalness: 0.02,
     });
+    const matFatCap = new THREE.MeshStandardMaterial({
+      color: 0xdfb982,
+      roughness: 0.42,
+      metalness: 0.04,
+    });
     const matSteakInterior = new THREE.MeshStandardMaterial({
       map: interiorTex,
       color: 0xffffff,
@@ -550,7 +557,7 @@ export function IntroStage3D({ onEnterProposal }: IntroStage3DProps) {
     steakStageGroup.add(sizzlePlate);
 
     const steakBaseY = 0.295;
-    const steakThickness = 0.44;
+    const steakThickness = 0.24;
 
     // 3. Two Matching Steak Halves (Left <= 0, Right >= 0) with Juicy Medium-Rare Interior Cross-Sections
     const leftSteakGroup = new THREE.Group();
@@ -564,60 +571,74 @@ export function IntroStage3D({ onEnterProposal }: IntroStage3DProps) {
         new THREE.ExtrudeGeometry(shape, {
           depth: steakThickness,
           bevelEnabled: true,
-          bevelThickness: 0.05,
-          bevelSize: 0.04,
-          bevelSegments: 4,
-          curveSegments: 42,
+          bevelThickness: 0.068,
+          bevelSize: 0.056,
+          bevelSegments: 6,
+          curveSegments: 48,
         }),
       );
       // Group 0 = top/bottom sear with grill marks, Group 1 = pebbled vertical Maillard bark crust
       const crustMesh = new THREE.Mesh(geo, [matSteakTop, matSteakSide]);
       crustMesh.rotation.x = -Math.PI / 2;
-      crustMesh.position.y = steakBaseY + 0.04;
+      crustMesh.position.y = steakBaseY + 0.065;
       crustMesh.castShadow = true;
       crustMesh.receiveShadow = true;
       targetGroup.add(crustMesh);
 
       // Juicy medium-rare cross-section face right on x = 0 seam
-      const innerFaceGeo = trackGeo(new THREE.BoxGeometry(0.018, steakThickness + 0.055, 1.24));
+      const innerFaceGeo = trackGeo(new THREE.BoxGeometry(0.018, steakThickness + 0.095, 1.02));
       const innerFace = new THREE.Mesh(innerFaceGeo, matSteakInterior);
-      innerFace.position.set(side === 'left' ? -0.008 : 0.008, steakBaseY + steakThickness * 0.5 + 0.03, -0.01);
+      innerFace.position.set(side === 'left' ? -0.008 : 0.008, steakBaseY + steakThickness * 0.5 + 0.065, -0.08);
       targetGroup.add(innerFace);
     };
 
     buildSteakHalf('left', leftSteakGroup);
     buildSteakHalf('right', rightSteakGroup);
 
+    // Sculpted Golden Seared Ribeye Fat Cap Collar hugging the upper-right lobe rim
+    const fatCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.28, steakBaseY + 0.22, -0.62),
+      new THREE.Vector3(0.76, steakBaseY + 0.22, -0.62),
+      new THREE.Vector3(1.16, steakBaseY + 0.21, -0.38),
+      new THREE.Vector3(1.26, steakBaseY + 0.2, 0.04),
+    ]);
+    const fatCapGeo = trackGeo(new THREE.TubeGeometry(fatCurve, 22, 0.075, 12, false));
+    const fatCapMesh = new THREE.Mesh(fatCapGeo, matFatCap);
+    fatCapMesh.scale.set(1.0, 0.72, 1.0);
+    fatCapMesh.castShadow = true;
+    rightSteakGroup.add(fatCapMesh);
+
     // Golden Melting Herb Butter Pat (beveled cushion sphere) & Rosemary Sprig perched atop Left Half
-    const butterPat = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.24, 24, 16)), matButter);
+    const steakTopSurfaceY = steakBaseY + steakThickness + 0.133;
+    const butterPat = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.21, 24, 16)), matButter);
     butterPat.scale.set(1.0, 0.28, 1.0);
-    butterPat.position.set(-0.46, steakBaseY + steakThickness + 0.105, 0.06);
+    butterPat.position.set(-0.56, steakTopSurfaceY + 0.018, 0.04);
     butterPat.rotation.z = 0.03;
     butterPat.castShadow = true;
     leftSteakGroup.add(butterPat);
 
-    const meltedButterPool = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.36, 0.4, 0.012, 24)), matButter);
-    meltedButterPool.position.set(-0.46, steakBaseY + steakThickness + 0.085, 0.06);
+    const meltedButterPool = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.32, 0.36, 0.012, 24)), matButter);
+    meltedButterPool.position.set(-0.56, steakTopSurfaceY + 0.002, 0.04);
     leftSteakGroup.add(meltedButterPool);
 
     const sprigGroup = new THREE.Group();
-    const stem = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.012, 0.016, 0.62, 8)), matHerb);
+    const stem = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.012, 0.016, 0.56, 8)), matHerb);
     stem.rotation.z = Math.PI / 2;
     stem.rotation.y = 0.3;
     sprigGroup.add(stem);
-    const needleGeo = trackGeo(new THREE.ConeGeometry(0.016, 0.09, 6));
+    const needleGeo = trackGeo(new THREE.ConeGeometry(0.016, 0.085, 6));
     for (let i = -3; i <= 3; i++) {
       const nL = new THREE.Mesh(needleGeo, matHerb);
-      nL.position.set(i * 0.075, 0.01, 0.03);
+      nL.position.set(i * 0.07, 0.01, 0.03);
       nL.rotation.set(0.6, 0.2, 0.4);
       sprigGroup.add(nL);
 
       const nR = new THREE.Mesh(needleGeo, matHerb);
-      nR.position.set(i * 0.075, 0.01, -0.03);
+      nR.position.set(i * 0.07, 0.01, -0.03);
       nR.rotation.set(-0.6, -0.2, 0.4);
       sprigGroup.add(nR);
     }
-    sprigGroup.position.set(-0.52, steakBaseY + steakThickness + 0.155, -0.14);
+    sprigGroup.position.set(-0.58, steakTopSurfaceY + 0.065, -0.15);
     leftSteakGroup.add(sprigGroup);
 
     // 4. Tabletop Culinary Garnishes (Brass Jus Ramekin, Roasted Tomatoes, Carving Fork, Organic Sea Salt)
@@ -988,6 +1009,7 @@ export function IntroStage3D({ onEnterProposal }: IntroStage3DProps) {
       matPendantGlow.dispose();
       matSteakTop.dispose();
       matSteakSide.dispose();
+      matFatCap.dispose();
       matSteakInterior.dispose();
       matButter.dispose();
       matHerb.dispose();

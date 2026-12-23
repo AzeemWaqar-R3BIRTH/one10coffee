@@ -8,46 +8,45 @@ export function RexMediaLogo({ variant = 'light', compact = false }: RexMediaLog
   const fillSecondary = variant === 'light' ? '#F97316' : '#C2410C';
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-2 select-none whitespace-nowrap shrink-0">
       <svg
-        width={compact ? 26 : 32}
-        height={compact ? 26 : 32}
-        viewBox="0 0 64 64"
+        width={compact ? 30 : 38}
+        height={compact ? 30 : 38}
+        viewBox="0 0 92 98"
         fill="none"
         aria-hidden="true"
         className="shrink-0"
       >
-        {/* Origami geometric Rex mark matching brand emblem */}
-        <polygon points="8,36 16,18 20,28 28,32 22,42" fill={fillPrimary} />
-        <polygon points="22,42 36,24 44,30 32,48 26,58 22,49" fill={fillPrimary} />
-        <polygon points="36,24 42,10 56,10 58,22 46,24 44,30" fill={fillPrimary} />
-        <polygon points="46,25 56,26 52,32 45,29" fill={fillPrimary} />
-        <polygon points="33,44 43,49 47,47 38,54 31,48" fill={fillPrimary} />
-        <polygon points="44,33 50,35 48,39 43,36" fill={fillPrimary} />
+        {/* Origami T-Rex mark matching the exact silhouette: single small arm, open jaw, crisp 2-leg crease */}
+        <path
+          d="M16 13 L21 38 L46 26 L54 7 L74 7 L82 14 L82 23 L65 24 L76 29 L72 34 L57 34 L57 39 L65 45 L57 45 L52 50 L38 66 L30 91 L22 56 L5 44 Z"
+          fill={fillPrimary}
+        />
+        <path d="M39 69 L53 53 L51 74 L66 71 L50 82 Z" fill={fillPrimary} />
       </svg>
-      <span className="flex flex-col leading-none">
+      <span className="inline-flex flex-col leading-none">
         <span
-          className="font-display font-extrabold tracking-[0.06em]"
+          className="font-sans font-extrabold uppercase tracking-[0.1em]"
           style={{
             color: fillPrimary,
-            fontSize: compact ? '1.1rem' : '1.3rem',
-            lineHeight: 0.92,
+            fontSize: compact ? '1.22rem' : '1.48rem',
+            lineHeight: 0.88,
           }}
         >
           REX
         </span>
         <span
-          className="flex items-center gap-1.5 font-sans font-medium uppercase tracking-[0.28em]"
+          className="flex w-full items-center gap-1.5 font-sans font-medium uppercase tracking-[0.1em]"
           style={{
             color: fillSecondary,
-            fontSize: compact ? '0.5rem' : '0.58rem',
-            marginTop: '2px',
+            fontSize: compact ? '0.42rem' : '0.48rem',
+            marginTop: '3px',
           }}
         >
           <span>MEDIA</span>
           <span
-            className="inline-block h-[1px] w-4"
-            style={{ backgroundColor: fillSecondary, opacity: 0.6 }}
+            className="inline-block h-[1px] flex-1"
+            style={{ backgroundColor: fillSecondary, opacity: 0.7 }}
           />
         </span>
       </span>

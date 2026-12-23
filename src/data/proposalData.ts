@@ -242,30 +242,6 @@ export const CH03_COMPETITORS: BenchmarkCompetitor[] = [
     counterStrategy:
       'Adopt high craft beverage cinematography without imitating BLANQs palette: anchor One 10 Cafe in unmistakable orange and white minimalism plus Google Search and website depth.',
   },
-  {
-    index: '04',
-    name: 'Espresso',
-    categoryType: 'Category Benchmark',
-    corridor: 'Karachi · Established Multi Branch Coffeehouse Presence',
-    positioning:
-      'Commands habitual coffee and workspace traffic across Karachi through long standing familiarity and accessible all day menu awareness.',
-    whyTheyCaptureAttention:
-      'Deep top of mind recall and strong Google Maps search presence capture spontaneous nearby coffee searches.',
-    counterStrategy:
-      'Close the search gap early with complete Google Business Profile metadata, structured website SEO, GEO, AIO and location targeted launch campaigns.',
-  },
-  {
-    index: '05',
-    name: 'Mocca',
-    categoryType: 'Category Benchmark',
-    corridor: 'Karachi · Specialty Coffee & Social Lounge Experience',
-    positioning:
-      'Blends specialty espresso culture with comfortable social seating and recognisable coffeehouse heritage across Karachi.',
-    whyTheyCaptureAttention:
-      'Clear product positioning around specialty brews and welcoming third place culture sustains loyal repeat visits.',
-    counterStrategy:
-      'Build One 10 Cafe loyalty from opening week via staggered micro creator storytelling, interactive polls and automated review generation loops.',
-  },
 ];
 
 export const GROWTH_STATIONS: GrowthStation[] = [

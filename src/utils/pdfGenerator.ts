@@ -601,7 +601,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   // =========================================================================
   // CHAPTER 03 · MARKET POSITIONING & BENCHMARKS
   // =========================================================================
-  drawChapterHeader(3, 'Chapter 03 · Karachi Competitive Landscape', 'Aspirational & Category Benchmarks in Karachi');
+  drawChapterHeader(3, 'Chapter 03 · Karachi Competitive Landscape', 'Aspirational Karachi Hospitality & Dining Benchmarks');
 
   for (let i = 0; i < CH03_COMPETITORS.length; i += 2) {
     const a = CH03_COMPETITORS[i];

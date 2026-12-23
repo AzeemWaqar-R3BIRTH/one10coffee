@@ -125,7 +125,7 @@ test('Zero forbidden competitors appear anywhere in proposal data', () => {
     .map((s) => s.text)
     .join(' ')
     .toLowerCase();
-  const forbidden = ['floc', 'drop coffee', 'ideas cafe', 'routine', 'specialty coffee & dining', 'karachi brasserie'];
+  const forbidden = ['floc', 'drop coffee', 'ideas cafe', 'routine', 'specialty coffee & dining', 'karachi brasserie', 'espresso', 'mocca'];
   for (const name of forbidden) {
     assert.equal(allText.includes(name), false, `Forbidden competitor found: ${name}`);
   }
