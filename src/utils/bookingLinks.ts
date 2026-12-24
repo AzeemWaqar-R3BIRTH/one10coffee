@@ -13,9 +13,9 @@ export interface BookingFormState {
 }
 
 export const SCOPE_LABELS: Record<ScopeOption, string> = {
-  'full-retainer': 'Full Growth Retainer (PKR 375,000 / Month)',
+  'full-retainer': 'Full Growth Retainer (PKR 310,000 / Month)',
   'launch-content': 'Pre Launch & Staggered Creator Rollout Focus',
-  'custom-scope': 'Custom Retainer + Paid Media Alignment',
+  'custom-scope': 'Retainer + Separate 3D Website (60,000 PKR to 250,000 PKR)',
 };
 
 export function createDefaultBrief(scope: ScopeOption): string {
@@ -23,7 +23,7 @@ export function createDefaultBrief(scope: ScopeOption): string {
     `Hello ${AGENCY_CONFIG.name} team (@rexmedia),`,
     `We are ready to proceed with the Commercial Growth Proposal for ${CLIENT_CONFIG.brandName} (${CLIENT_CONFIG.instagramHandle}) in ${CLIENT_CONFIG.cityFocus}.`,
     `Selected Scope: ${SCOPE_LABELS[scope]}`,
-    `Requested kickoff steps: IG audit for ${CLIENT_CONFIG.instagramHandle}, Month 1 shoot scheduling, website build and 5 phase launch alignment.`,
+    `Requested kickoff steps: IG audit for ${CLIENT_CONFIG.instagramHandle}, Month 1 shoot scheduling, Ads Budget planning and 5 phase launch alignment.`,
   ].join('\n');
 }
 

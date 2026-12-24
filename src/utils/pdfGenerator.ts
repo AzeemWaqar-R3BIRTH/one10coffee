@@ -23,6 +23,7 @@ import {
   CH08_DELIVERABLES,
   CH08_PRICING,
   CH08_SEPARATE_EXPENSES,
+  CH08_STANDALONE_WEBSITE_QUOTE,
   CHAPTERS,
   CLIENT_CONFIG,
   GROWTH_STATIONS,
@@ -653,14 +654,14 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   });
 
   // =========================================================================
-  // CHAPTER 05 · WEBSITE, SEARCH & DM AUTOMATION
+  // CHAPTER 05 · SEARCH, MAPS, DM AUTOMATION & OPTIONAL 3D WEBSITE
   // =========================================================================
-  drawChapterHeader(5, 'Chapter 05 · Search, Web & Enquiry Capture', 'Website Infrastructure, SEO, GEO, AIO & DM Flows');
+  drawChapterHeader(5, 'Chapter 05 · Search, Web & Enquiry Capture', 'Search Clarity, Maps, DM Flows & Standalone 3D Website');
 
   drawCardRow(
     {
-      eyebrow: 'Onboarding Deliverable',
-      heading: 'Custom Responsive Website',
+      eyebrow: 'Standalone Option · Excluded From Retainer',
+      heading: 'Bespoke 3D Interactive Cafe Website',
       bullets: CH05_WEBSITE_FEATURES,
       variant: 'white',
     },
@@ -694,7 +695,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   // =========================================================================
   // CHAPTER 06 · 5 PHASE LAUNCH & CONTENT PRODUCTION
   // =========================================================================
-  drawChapterHeader(6, 'Chapter 06 · Launch Engine & Production', 'Five Phase Launch Strategy & Cinema Production');
+  drawChapterHeader(6, 'Chapter 06 · Launch Engine & Production', 'Five Phase Launch Strategy & Visual Production');
 
   for (let i = 0; i < CH06_LAUNCH_PHASES.length; i += 2) {
     const a = CH06_LAUNCH_PHASES[i];
@@ -762,23 +763,32 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   // =========================================================================
   // CHAPTER 08 · COMMERCIAL INVESTMENT & TERMS (PRICING REVEALED HERE ONLY)
   // =========================================================================
-  drawChapterHeader(8, 'Chapter 08 · Commercial Proposal', 'Retainer Breakdown, Ad Media Split & Engagement Terms');
+  drawChapterHeader(8, 'Chapter 08 · Commercial Proposal', 'Retainer Total, Standalone 3D Website Quote & Ads Budget');
 
   drawCard({
     eyebrow: `${CH08_PRICING.billingModelLabel} · ${CH08_PRICING.paymentTerms}`,
-    heading: `Monthly Professional Service Fee: ${CH08_PRICING.monthlyFeeFormatted} / Month`,
+    heading: `Total Monthly Retainer Cost: ${CH08_PRICING.monthlyFeeFormatted} / Month`,
     bodyParagraphs: [
-      `Includes all 8 integrated monthly deliverables (Items 01 to 08) itemized below.`,
-      `Separate Paid Advertising Budget: ${CH08_PRICING.adBudgetRangeText}`,
+      'Includes all 7 integrated monthly marketing deliverables (Items 01 to 07) under one flat monthly fee, with no itemized breakdown required.',
+      `Ads Budget: ${CH08_PRICING.adBudgetRangeText}`,
     ],
     variant: 'dark',
+  });
+
+  drawCard({
+    eyebrow: CH08_STANDALONE_WEBSITE_QUOTE.label,
+    heading: CH08_STANDALONE_WEBSITE_QUOTE.title,
+    rightBadge: CH08_STANDALONE_WEBSITE_QUOTE.priceRangeFormatted,
+    bodyParagraphs: [CH08_STANDALONE_WEBSITE_QUOTE.summary],
+    bullets: CH08_STANDALONE_WEBSITE_QUOTE.tiers,
+    variant: 'charcoal',
   });
 
   CH08_DELIVERABLES.forEach((item) => {
     drawCard({
       eyebrow: `Deliverable ${item.index}`,
       heading: item.title,
-      rightBadge: item.monthlyAllocation,
+      rightBadge: 'INCLUDED',
       bodyParagraphs: [item.summary],
       bullets: item.details,
       variant: 'white',
@@ -787,7 +797,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
 
   drawCardRow(
     {
-      eyebrow: 'Separate Paid Advertising Budget',
+      eyebrow: 'Ads Budget',
       heading: `${CH08_PRICING.adBudgetMinFormatted} to ${CH08_PRICING.adBudgetMaxFormatted} / Mo`,
       bodyParagraphs: [`Funded directly by client from Month 2. Suggested start ${CH08_PRICING.adBudgetSuggestedStart}, scaling only when justified by validated performance.`],
       variant: 'ash',

@@ -156,13 +156,49 @@ test('Zero pricing appears in Chapters 01 to 07 data exports', () => {
   const combined = collectStrings(ch1To7Exports)
     .map((s) => s.text)
     .join(' ');
-  assert.equal(/PKR|375,000|1,125,000|445,000|525,000|70,000|150,000/i.test(combined), false);
+  assert.equal(/PKR|375,000|310,000|1,125,000|445,000|525,000|70,000|150,000|60,000|250,000/i.test(combined), false);
 });
 
-test('Chapter 08 deliverables sum to exact PKR 375,000', () => {
-  const sum = proposalData.CH08_DELIVERABLES.reduce((acc, item) => acc + item.allocationNumeric, 0);
-  assert.equal(sum, 375000);
-  assert.equal(proposalData.CH08_DELIVERABLES.length, 8);
+test('Chapter 08 monthly retainer totals PKR 310,000 across 7 deliverables with no itemized pricing and separate 3D website quote', () => {
+  assert.equal(proposalData.CH08_PRICING.monthlyFeeNumeric, 310000);
+  assert.equal(proposalData.CH08_PRICING.monthlyFeeFormatted, 'PKR 310,000');
+  assert.equal(proposalData.CH08_DELIVERABLES.length, 7);
+  for (const item of proposalData.CH08_DELIVERABLES) {
+    assert.equal(
+      /website development|digital infrastructure/i.test(item.title),
+      false,
+      `Website Development must not appear inside monthly retainer: ${item.title}`,
+    );
+    assert.equal(
+      /PKR|\d{2,3},000/i.test(`${item.title} ${item.summary} ${item.details.join(' ')}`),
+      false,
+      `Itemized pricing must not appear inside retainer deliverable ${item.index}`,
+    );
+  }
+  assert.equal(proposalData.CH08_STANDALONE_WEBSITE_QUOTE.minPriceNumeric, 60000);
+  assert.equal(proposalData.CH08_STANDALONE_WEBSITE_QUOTE.maxPriceNumeric, 250000);
+  assert.equal(proposalData.CH08_STANDALONE_WEBSITE_QUOTE.priceRangeFormatted, '60,000 PKR to 250,000 PKR');
+});
+
+test('Zero cinema/FX camera terms and zero Paid Media label remain anywhere', () => {
+  const allDataText = collectStrings(proposalData)
+    .map((s) => s.text)
+    .join(' ');
+  assert.equal(/cinema|fx\s?line|fx30|sony fx/i.test(allDataText), false, 'Found forbidden cinema/FX term in proposalData');
+  assert.equal(/paid media/i.test(allDataText), false, 'Found forbidden "Paid Media" term in proposalData');
+
+  const uiAndPdfFiles = [
+    'src/components/ChaptersTop.tsx',
+    'src/components/ChaptersBottom.tsx',
+    'src/components/BookingModal.tsx',
+    'src/utils/bookingLinks.ts',
+    'src/utils/pdfGenerator.ts',
+  ];
+  for (const rel of uiAndPdfFiles) {
+    const content = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+    assert.equal(/cinema|fx\s?line|fx30|sony fx/i.test(content), false, `Found cinema/FX term in ${rel}`);
+    assert.equal(/paid media/i.test(content), false, `Found "Paid Media" term in ${rel}`);
+  }
 });
 
 test('2D coordinate spread, 3D timeline bounds, and cursor luminance work deterministically', () => {
@@ -245,10 +281,15 @@ test('PDF generator produces 9 to 16 pages, zero dashes, zero Ch 1..7 pricing, a
 
   const ch1To7PdfText = pdf.chapter1To7Strings.join(' ');
   assert.equal(
-    /PKR|375,000|1,125,000|445,000|525,000/i.test(ch1To7PdfText),
+    /PKR|375,000|310,000|1,125,000|445,000|525,000|60,000|250,000/i.test(ch1To7PdfText),
     false,
     'Found pricing in PDF Chapters 01 to 07',
   );
+  const fullPdfText = pdf.extractedStrings.join(' ');
+  assert.equal(/cinema|fx\s?line|sony fx/i.test(fullPdfText), false, 'Found cinema/FX term in PDF');
+  assert.equal(/paid media/i.test(fullPdfText), false, 'Found "Paid Media" term in PDF');
+  assert.ok(fullPdfText.includes('PKR 310,000'), 'PDF must contain PKR 310,000 monthly total');
+  assert.ok(fullPdfText.includes('60,000 PKR to 250,000 PKR'), 'PDF must contain standalone 3D website quote');
 
   assert.ok(pdf.externalUrls.includes(proposalData.CLIENT_CONFIG.instagramUrl));
   assert.ok(pdf.externalUrls.includes(proposalData.AGENCY_CONFIG.instagramUrl));

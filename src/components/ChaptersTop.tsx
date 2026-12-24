@@ -42,7 +42,7 @@ export function ChaptersTop() {
                 <div className="border border-zinc-800 bg-[#141418] p-4">
                   <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[#F97316]">20</p>
                   <p className="mt-1 font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-300">
-                    Monthly Cinema Assets
+                    Monthly Visual Assets
                   </p>
                 </div>
                 <div className="border border-zinc-800 bg-[#141418] p-4">
@@ -52,9 +52,9 @@ export function ChaptersTop() {
                   </p>
                 </div>
                 <div className="border border-zinc-800 bg-[#141418] p-4">
-                  <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">08</p>
+                  <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">07</p>
                   <p className="mt-1 font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-300">
-                    Integrated Disciplines
+                    Monthly Disciplines
                   </p>
                 </div>
               </div>
@@ -433,7 +433,7 @@ export function ChaptersTop() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />
-                  <span>Owned website hub plus Google Maps visibility capturing local search intent</span>
+                  <span>Google Maps local visibility plus optional standalone 3D website hub</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />

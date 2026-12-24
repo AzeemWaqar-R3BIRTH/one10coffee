@@ -26,6 +26,7 @@ import {
   CH08_DELIVERABLES,
   CH08_PRICING,
   CH08_SEPARATE_EXPENSES,
+  CH08_STANDALONE_WEBSITE_QUOTE,
   CLIENT_CONFIG,
 } from '../data/proposalData';
 import { RexMediaLogo } from './RexMediaLogo';
@@ -59,26 +60,26 @@ export function ChaptersBottom({
       <section id="chapter-05" className="border-b-2 border-[#09090B] bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
           <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.22em] text-[#C2410C]">
-            Chapter 05 · Digital Infrastructure & Enquiry Capture
+            Chapter 05 · Search Clarity & Enquiry Capture
           </p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase leading-[0.96] text-[#09090B] balance-headline">
-            Website Hub, Karachi Search Clarity & Zero Lost Instagram DMs
+            Karachi Search Visibility, Zero Lost DMs & Optional 3D Website Add On
           </h2>
 
-          {/* Website Onboarding Build + DM Automation */}
+          {/* Standalone 3D Website Add On + DM Automation */}
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="border-2 border-[#09090B] bg-[#F4F4F6] p-6 sm:p-8 lg:col-span-6">
               <div className="flex items-center justify-between border-b-2 border-[#09090B] pb-4">
                 <span className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#C2410C]">
-                  Onboarding Deliverable
+                  Standalone Project Option · Excluded From Retainer
                 </span>
                 <Globe className="h-5 w-5 text-[#09090B]" />
               </div>
               <h3 className="mt-4 font-display text-3xl font-extrabold uppercase text-[#09090B]">
-                Custom One 10 Cafe Website
+                Bespoke 3D Interactive Cafe Website
               </h3>
               <p className="mt-2 text-sm text-zinc-700">
-                Built once at onboarding with ongoing maintenance included inside the retainer (domain & hosting billed separately).
+                Offered and quoted separately from the monthly marketing retainer as a custom 3D hospitality experience (domain & hosting billed separately).
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-zinc-800">
                 {CH05_WEBSITE_FEATURES.map((feat) => (
@@ -177,7 +178,7 @@ export function ChaptersBottom({
             Chapter 06 · Launch Strategy & Production Engine
           </p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase leading-[0.96] text-[#09090B] balance-headline">
-            Five Phase Launch Rollout & 20 Monthly Cinema Grade Assets
+            Five Phase Launch Rollout & 20 Monthly Studio Grade Assets
           </h2>
 
           {/* Interactive 5-Phase Launch Switcher */}
@@ -261,13 +262,13 @@ export function ChaptersBottom({
             <div className="border-2 border-[#09090B] bg-[#09090B] p-6 sm:p-8 text-white lg:col-span-5 flex flex-col justify-between brutal-shadow-orange">
               <div>
                 <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.2em] text-[#F97316]">
-                  Cinema Production Standard
+                  Visual Production Standard
                 </p>
                 <h3 className="mt-2 font-display text-3xl font-extrabold uppercase leading-none text-white">
                   Dedicated On Location Gear Stack
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                  Every monthly shoot brings cinema optics, controlled lighting and clean audio capture directly to One 10 Cafe rather than relying on casual smartphone clips.
+                  Every monthly shoot brings dedicated mirrorless optics, controlled lighting and clean audio capture directly to One 10 Cafe rather than relying on casual smartphone clips.
                 </p>
               </div>
               <ul className="mt-6 space-y-2.5 border-t border-zinc-800 pt-5 text-xs font-mono-tabular text-zinc-200">
@@ -292,7 +293,7 @@ export function ChaptersBottom({
                 <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
                   <div className="border-2 border-[#09090B] bg-[#F4F4F6] p-3 sm:p-4">
                     <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[#09090B]">12</p>
-                    <p className="mt-1 font-mono-tabular text-[10px] sm:text-[11px] uppercase text-zinc-600 leading-tight">Cinema Reels</p>
+                    <p className="mt-1 font-mono-tabular text-[10px] sm:text-[11px] uppercase text-zinc-600 leading-tight">Flagship Reels</p>
                   </div>
                   <div className="border-2 border-[#09090B] bg-[#F4F4F6] p-3 sm:p-4">
                     <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[#09090B]">08</p>
@@ -434,14 +435,14 @@ export function ChaptersBottom({
             Chapter 08 · Commercial Scope & Investment
           </p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase leading-[0.96] text-white balance-headline">
-            Transparent Monthly Retainer Allocation & Scope Terms
+            Monthly Retainer Investment, Standalone 3D Website Quote & Scope Terms
           </h2>
 
           {/* Confirmed Monthly Retainer Banner */}
           <div className="mt-8 grid grid-cols-1 gap-4 border-2 border-[#EA580C] bg-[#141418] p-6 sm:p-8 lg:grid-cols-3 brutal-shadow-orange">
             <div>
               <p className="font-mono-tabular text-xs uppercase tracking-wider text-zinc-400">
-                Monthly Professional Service Fee
+                Total Monthly Retainer Cost
               </p>
               <p className="mt-1 font-mono-tabular text-3xl sm:text-4xl font-bold text-white">
                 {CH08_PRICING.monthlyFeeFormatted} <span className="text-lg font-normal text-zinc-400">/ mo</span>
@@ -454,14 +455,14 @@ export function ChaptersBottom({
                 {CH08_PRICING.billingModelLabel}
               </p>
               <p className="mt-1 font-mono-tabular text-3xl sm:text-4xl font-bold text-[#F97316]">
-                08 Disciplines
+                07 Disciplines
               </p>
               <p className="mt-1 text-xs text-zinc-300">{CH08_PRICING.initialCadenceNote}</p>
             </div>
 
             <div>
               <p className="font-mono-tabular text-xs uppercase tracking-wider text-zinc-400">
-                Separate Monthly Paid Media
+                Ads Budget
               </p>
               <p className="mt-1 font-mono-tabular text-2xl sm:text-3xl font-bold text-white">
                 {CH08_PRICING.adBudgetMinFormatted} to {CH08_PRICING.adBudgetMaxFormatted} <span className="text-base font-normal text-zinc-400">/ mo</span>
@@ -470,14 +471,42 @@ export function ChaptersBottom({
             </div>
           </div>
 
-          {/* Mandatory Single-Column Deliverables Cards (01 to 08) */}
+          {/* Standalone 3D Website Separate Quotation Block */}
+          <div className="mt-8 border-2 border-white bg-[#141418] p-6 sm:p-8 brutal-shadow-orange">
+            <div className="flex flex-col gap-3 border-b border-zinc-700 pb-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.2em] text-[#F97316]">
+                  {CH08_STANDALONE_WEBSITE_QUOTE.label}
+                </p>
+                <h3 className="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold uppercase text-white">
+                  {CH08_STANDALONE_WEBSITE_QUOTE.title}
+                </h3>
+              </div>
+              <div className="w-fit border-2 border-[#EA580C] bg-[#EA580C] px-4 py-2.5 font-mono-tabular text-base sm:text-lg font-bold text-white whitespace-nowrap shrink-0">
+                {CH08_STANDALONE_WEBSITE_QUOTE.priceRangeFormatted}
+              </div>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-200">
+              {CH08_STANDALONE_WEBSITE_QUOTE.summary}
+            </p>
+            <div className="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-3">
+              {CH08_STANDALONE_WEBSITE_QUOTE.tiers.map((tier) => (
+                <div key={tier} className="border border-zinc-700 bg-[#09090B] p-4 text-xs leading-relaxed text-zinc-200">
+                  <Check className="mb-2 h-4 w-4 text-[#F97316]" />
+                  <span>{tier}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bundled Monthly Deliverables (01 to 07, Total Cost Only, No Itemized Prices) */}
           <div className="mt-10 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-3xl font-extrabold uppercase text-white">
-                Monthly Bundled Service Breakdown (Items 01 to 08)
+                Included Monthly Deliverables (Items 01 to 07)
               </h3>
               <span className="font-mono-tabular text-sm font-bold text-[#F97316]">
-                TOTAL: {CH08_PRICING.monthlyFeeFormatted} / MONTH
+                TOTAL RETAINER: {CH08_PRICING.monthlyFeeFormatted} / MONTH
               </span>
             </div>
 
@@ -495,8 +524,8 @@ export function ChaptersBottom({
                       {item.title}
                     </h4>
                   </div>
-                  <div className="w-fit border-2 border-[#EA580C] bg-[#09090B] px-4 py-2 font-mono-tabular text-base sm:text-lg font-bold text-white whitespace-nowrap shrink-0">
-                    {item.monthlyAllocation}
+                  <div className="w-fit border-2 border-zinc-600 bg-[#09090B] px-3.5 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#F97316] whitespace-nowrap shrink-0">
+                    Included
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-200">{item.summary}</p>
@@ -512,11 +541,11 @@ export function ChaptersBottom({
             ))}
           </div>
 
-          {/* Separate Ad Spend + Exclusions + Responsibilities */}
+          {/* Ads Budget + Exclusions + Responsibilities */}
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="border-2 border-[#F97316] bg-[#141418] p-6">
               <p className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#F97316]">
-                Separate Paid Media Budget
+                Ads Budget
               </p>
               <h3 className="mt-2 font-display text-2xl font-extrabold uppercase text-white">
                 {CH08_PRICING.adBudgetMinFormatted} to {CH08_PRICING.adBudgetMaxFormatted} / Mo

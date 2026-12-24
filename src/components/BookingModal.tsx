@@ -113,16 +113,16 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
           {/* Commercial Summary inside Modal */}
           <div className="grid grid-cols-1 gap-3 border-2 border-[#09090B] bg-[#F4F4F6] p-4 sm:grid-cols-3">
             <div>
-              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Monthly Service Fee</p>
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Monthly Retainer Total</p>
               <p className="font-mono-tabular text-lg font-bold text-[#09090B]">{CH08_PRICING.monthlyFeeFormatted} / mo</p>
             </div>
             <div>
-              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Bundled Monthly Scope</p>
-              <p className="font-mono-tabular text-lg font-bold text-[#09090B]">08 Core Disciplines</p>
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Ads Budget</p>
+              <p className="font-mono-tabular text-sm font-bold text-[#C2410C]">PKR 70,000 to 150,000 / mo</p>
             </div>
             <div>
-              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Separate Paid Media</p>
-              <p className="font-mono-tabular text-sm font-bold text-[#C2410C]">PKR 70,000 to 150,000 / mo</p>
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Separate 3D Website</p>
+              <p className="font-mono-tabular text-sm font-bold text-[#09090B]">60,000 to 250,000 PKR</p>
             </div>
           </div>
 

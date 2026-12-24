@@ -50,10 +50,18 @@ export interface RoadmapQuarter {
 export interface ServiceDeliverable {
   index: string;
   title: string;
-  monthlyAllocation: string;
-  allocationNumeric: number;
   summary: string;
   details: string[];
+}
+
+export interface StandaloneWebsiteQuote {
+  title: string;
+  label: string;
+  priceRangeFormatted: string;
+  minPriceNumeric: number;
+  maxPriceNumeric: number;
+  summary: string;
+  tiers: string[];
 }
 
 export interface CaseStudyRef {
@@ -85,7 +93,7 @@ export const CLIENT_CONFIG = {
   addressAndHours: 'Karachi, Pakistan · Branch Address & Hours Finalized in Onboarding',
   mapsUrl: 'https://maps.google.com/?q=One+10+Cafe+Karachi+Pakistan',
   mapsLabel: 'Google Maps · Karachi Pin Setup',
-  websiteStatus: 'No live website yet (Onboarding build included)',
+  websiteStatus: 'No live website yet (Separate 3D Website quotation enclosed)',
   instagramHandle: '@one10cafe.khi',
   instagramUrl: 'https://www.instagram.com/one10cafe.khi/',
   brandThemeColors: 'Signature Orange & Crisp White',
@@ -107,7 +115,7 @@ export const CHAPTERS: ChapterNavItem[] = [
   { id: 'chapter-02', index: '02', navLabel: '02 Audit', title: 'Brand Audit & Case Experience' },
   { id: 'chapter-03', index: '03', navLabel: '03 Market', title: 'Karachi Market & Benchmarks' },
   { id: 'chapter-04', index: '04', navLabel: '04 System', title: 'Interactive Growth Ecosystem' },
-  { id: 'chapter-05', index: '05', navLabel: '05 Search', title: 'Website, Search & DM Automation' },
+  { id: 'chapter-05', index: '05', navLabel: '05 Search', title: 'Search Clarity, Maps & DM Automation' },
   { id: 'chapter-06', index: '06', navLabel: '06 Launch', title: '5 Phase Launch & Content Engine' },
   { id: 'chapter-07', index: '07', navLabel: '07 Roadmap', title: '90 Day Plan & Measurement' },
   { id: 'chapter-08', index: '08', navLabel: '08 Terms', title: 'Commercial Scope & Retainer' },
@@ -144,10 +152,10 @@ export const CH01_WAITING_VS_GAINS = {
     'Inconsistent visual posts failing to honour One 10 Cafe signature orange and white hospitality aesthetic',
   ],
   immediateGains: [
-    'Cohesive orange and white brand language across Instagram, website, menu touchpoints and creator reels',
+    'Cohesive orange and white brand language across Instagram, menu touchpoints and creator reels',
     'Five phase launch cadence turning pre launch curiosity into staggered creator social proof and grand launch turnout',
-    'Always on website menu, Google Business Profile accuracy and instant DM enquiry routing with human handover',
-    'Cinema grade Sony A7 and FX monthly shoots yielding 20 purposeful assets every month across 4 platforms',
+    'Google Business Profile accuracy, search metadata and instant DM enquiry routing with human handover',
+    'Studio grade Sony A7 Series monthly shoots yielding 20 purposeful assets every month across 4 platforms',
   ],
 };
 
@@ -167,7 +175,7 @@ export const CH02_AUDIT_LEAKS = [
 
 export const CH02_OBJECTIVES = [
   { index: '01', label: 'Memorable Brand Identity', detail: 'Cohesive orange and white design grammar across digital and physical collateral.' },
-  { index: '02', label: 'Consistent Digital Presence', detail: '20 cinema grade monthly pieces across Instagram, Facebook, TikTok and YouTube.' },
+  { index: '02', label: 'Consistent Digital Presence', detail: '20 studio grade monthly pieces across Instagram, Facebook, TikTok and YouTube.' },
   { index: '03', label: 'Karachi Customer Awareness', detail: 'Hyper local discovery engineered exclusively for Karachi dining audiences.' },
   { index: '04', label: 'Recognisable Visual Language', detail: 'Signature lighting, framing and menu presentation rules guests spot instantly.' },
   { index: '05', label: 'Customer Trust & Credibility', detail: 'Verified Google Maps presence, fast DM replies and authentic social proof.' },
@@ -190,7 +198,7 @@ export const CH02_CASE_STUDIES: CaseStudyRef[] = [
     sector: 'High Volume Hospitality & QSR',
     focusAreas: ['Performance Campaigns', 'Launch & Offer Creatives', 'Local Audience Targeting', 'Multi Platform Consistency'],
     strategicTakeaway:
-      'Proves how disciplined offer framing, crisp menu photography and location targeted paid media convert digital attention into consistent branch traffic and orders.',
+      'Proves how disciplined offer framing, crisp menu photography and location targeted paid ads convert digital attention into consistent branch traffic and orders.',
     verifiedMetricStatus: 'Qualitative reference · Verified performance metrics slot reserved for client approved figures',
   },
   {
@@ -226,7 +234,7 @@ export const CH03_COMPETITORS: BenchmarkCompetitor[] = [
     whyTheyCaptureAttention:
       'Ambience driven photography and lifestyle framing turn every table visit into a desirable social occasion guests actively photograph.',
     counterStrategy:
-      'Pair atmospheric storytelling with cinema grade Sony FX reels, structured pre launch intrigue and immediate Instagram DM enquiry routing.',
+      'Pair atmospheric storytelling with studio grade Sony A7 Series reels, structured pre launch intrigue and immediate Instagram DM enquiry routing.',
   },
   {
     index: '03',
@@ -240,7 +248,7 @@ export const CH03_COMPETITORS: BenchmarkCompetitor[] = [
     whyTheyCaptureAttention:
       'Focused aesthetic discipline, drink pour reels and modern visual restraint resonate strongly with specialty coffee enthusiasts.',
     counterStrategy:
-      'Adopt high craft beverage cinematography without imitating BLANQs palette: anchor One 10 Cafe in unmistakable orange and white minimalism plus Google Search and website depth.',
+      'Adopt high craft beverage film direction without imitating BLANQs palette: anchor One 10 Cafe in unmistakable orange and white minimalism plus Google Search and website depth.',
   },
 ];
 
@@ -248,14 +256,14 @@ export const GROWTH_STATIONS: GrowthStation[] = [
   {
     id: 'content-production',
     index: '01',
-    title: 'Cinema Content Production',
+    title: 'Video & Photo Production',
     shortLabel: '01 Content',
     cluster: 'brand',
     clusterLabel: 'Brand & Content',
     angleDeg: -90,
     baseRadius: 155,
     problemSolved: 'Replaces sporadic phone snapshots and month long feed silence with unmistakable hospitality craft.',
-    monthlyExecution: '12 Reels + 8 Static Posts monthly shot on Sony A7 & FX Cinema Line with pre, on location and post production.',
+    monthlyExecution: '12 Reels + 8 Static Posts monthly shot on Sony A7 Series cameras with pre, on location and post production.',
     commercialOutcome: 'Stops feed scrolling across Karachi and establishes immediate craveable credibility before guests step inside.',
   },
   {
@@ -313,7 +321,7 @@ export const GROWTH_STATIONS: GrowthStation[] = [
   {
     id: 'paid-performance',
     index: '06',
-    title: 'Performance Paid Media',
+    title: 'Performance Ads Management',
     shortLabel: '06 Paid Ads',
     cluster: 'traffic',
     clusterLabel: 'Traffic & Search',
@@ -326,14 +334,14 @@ export const GROWTH_STATIONS: GrowthStation[] = [
   {
     id: 'web-infrastructure',
     index: '07',
-    title: 'Website & Menu Hub',
-    shortLabel: '07 Website',
+    title: '3D Website Add On (Separate)',
+    shortLabel: '07 3D Web',
     cluster: 'conversion',
     clusterLabel: 'Conversion & Retention',
     angleDeg: 180,
     baseRadius: 155,
     problemSolved: 'Solves the lack of a central digital home where guests browse menus, hours, gallery and directions effortlessly.',
-    monthlyExecution: 'Onboarding custom responsive website build with menu, gallery, Maps embed, WhatsApp enquiry routing and ongoing maintenance.',
+    monthlyExecution: 'Optional standalone 3D website project quoted separately from the monthly retainer with menu, gallery, Maps embed and WhatsApp routing.',
     commercialOutcome: 'Converts social and search clicks into informed, confident guests ready to visit or enquire.',
   },
   {
@@ -365,14 +373,14 @@ export const CH04_ECOSYSTEM_CHAIN = [
 ];
 
 export const CH05_WEBSITE_FEATURES = [
-  'Custom mobile responsive homepage built around One 10 Cafe visual identity',
+  'Custom interactive 3D cafe homepage built around One 10 Cafe visual identity',
   'About One 10 Cafe hospitality story and brand positioning',
   'Structured food and specialty beverage menu section for fast mobile browsing',
-  'Curated food, beverage and ambience photography gallery',
+  'Curated food, beverage and ambience photography showcase',
   'Karachi location details, opening hours and embedded Google Maps pin',
   'Direct WhatsApp and enquiry routing plus social media integration',
   'Technical SEO, schema clarity, GEO and AIO foundational markup',
-  'Ongoing monthly maintenance included (initial build delivered at onboarding)',
+  'Quoted separately from the monthly retainer as a standalone project build',
 ];
 
 export const CH05_DM_FLOWS = [
@@ -447,7 +455,7 @@ export const CH06_LAUNCH_PHASES: LaunchPhase[] = [
     windowLabel: 'Public Opening Push',
     objective: 'Convert pre built Karachi awareness into real table visits, menu explorations and DM enquiries.',
     actions: [
-      'Publish flagship grand opening cinema reels and coordinated launch offers',
+      'Publish flagship grand opening showcase reels and coordinated launch offers',
       'Activate location targeted Meta and TikTok campaigns around Karachi dining zones',
       'Synchronise Google Business Profile updates and amplify guest story shares',
     ],
@@ -458,7 +466,7 @@ export const CH06_LAUNCH_PHASES: LaunchPhase[] = [
     windowLabel: 'Ongoing · Adaptable to Relaunch',
     objective: 'Compound momentum into repeat patronage, reviews and seasonal signature drops.',
     actions: [
-      'Retarget audiences who watched launch reels or engaged with Instagram and website',
+      'Retarget audiences who watched launch reels or engaged with Instagram and local search',
       'Run customer review drives, seasonal menus and ongoing micro creator visits',
       'If already operational, adapt phases smoothly into a high impact brand relaunch',
     ],
@@ -471,7 +479,6 @@ export const CH06_PRODUCTION_SPEC = {
   monthlyTotal: 20,
   equipment: [
     'Sony A7 Series Mirrorless Cameras',
-    'Sony FX Cinema Line Cameras',
     'Fast Prime & Macro Culinary Lenses',
     'Studio Key, Fill & Rim Lighting',
     'Motorised Gimbal Stabilisation',
@@ -484,7 +491,7 @@ export const CH06_PRODUCTION_SPEC = {
     },
     {
       stage: '02. On Location Shoot',
-      steps: ['Cinema videography & food styling', 'Controlled lighting & framing', 'Ambience, team & signature pour capture'],
+      steps: ['Commercial videography & food styling', 'Controlled lighting & framing', 'Ambience, team & signature pour capture'],
     },
     {
       stage: '03. Post Production',
@@ -513,8 +520,8 @@ export const CH07_ROADMAP_90_DAY: RoadmapQuarter[] = [
     objective: 'Establish the digital foundation, audit @one10cafe.khi, build core assets and ignite pre launch intrigue.',
     milestones: [
       'Complete Instagram account health audit, bio rewrite and visual guidelines',
-      'Shoot and publish Month 1 slate: 12 Cinema Reels & 8 Static Posts',
-      'Build custom One 10 Cafe website, Google Business Profile and DM automation',
+      'Shoot and publish Month 1 slate: 12 Reels & 8 Static Posts',
+      'Set up Google Business Profile, Instagram DM automation and optional 3D website scoping',
       'Start SEO, GEO and AIO foundations plus pre launch teaser stories',
       'Curate soft launch guest list and execute preview when operationally ready',
     ],
@@ -571,10 +578,10 @@ export const CH07_DISCLAIMER =
 
 export const CH08_PRICING = {
   currency: 'PKR',
-  monthlyFeeFormatted: 'PKR 375,000',
-  monthlyFeeNumeric: 375000,
+  monthlyFeeFormatted: 'PKR 310,000',
+  monthlyFeeNumeric: 310000,
   billingModelLabel: 'Monthly Retainer Engagement',
-  initialCadenceNote: 'All 8 core disciplines bundled monthly',
+  initialCadenceNote: 'All 7 core marketing disciplines bundled under one flat monthly fee',
   paymentTerms: 'Payable monthly in advance',
   adBudgetMinFormatted: 'PKR 70,000',
   adBudgetMaxFormatted: 'PKR 150,000',
@@ -582,86 +589,80 @@ export const CH08_PRICING = {
   adBudgetRangeText: 'PKR 70,000 to PKR 150,000 per month (funded directly by client from Month 2)',
 };
 
+export const CH08_STANDALONE_WEBSITE_QUOTE: StandaloneWebsiteQuote = {
+  title: 'Separate 3D Website Quotation',
+  label: 'Standalone One Time Project Build (Excluded From Monthly Retainer)',
+  priceRangeFormatted: '60,000 PKR to 250,000 PKR',
+  minPriceNumeric: 60000,
+  maxPriceNumeric: 250000,
+  summary:
+    'Website development and digital infrastructure are quoted separately from the monthly marketing retainer. Final pricing spans from 60,000 PKR to 250,000 PKR depending on 3D scene depth, custom animations, menu interactivity and conversion integrations.',
+  tiers: [
+    'Starter Interactive Build (From 60,000 PKR): Responsive hospitality showcase, digital menu, embedded Google Maps pin and direct WhatsApp ordering links.',
+    'Mid Tier Interactive Experience (120,000 PKR to 175,000 PKR): Custom motion choreography, curated gallery, enquiry routing and SEO/GEO/AIO schema markup.',
+    'Flagship 3D WebGL Website (Up to 250,000 PKR): Bespoke interactive 3D hero scene, spatial transitions, custom product showcases and full brand conversion architecture.',
+  ],
+};
+
 export const CH08_DELIVERABLES: ServiceDeliverable[] = [
   {
     index: '01',
     title: 'Professional Video Production & Photography',
-    monthlyAllocation: 'PKR 115,000',
-    allocationNumeric: 115000,
-    summary: '12 professionally produced Reels + 8 Static Posts monthly (20 planned pieces) captured on Sony A7 & FX Cinema Line.',
+    summary: '12 professionally produced Reels + 8 Static Posts monthly (20 planned pieces) captured on Sony A7 Series Mirrorless cameras.',
     details: ['Pre production concepting & shot lists', 'On location monthly production shoot', 'Colour grading, sound design & platform exports'],
   },
   {
     index: '02',
-    title: 'Website Development & Digital Infrastructure',
-    monthlyAllocation: 'PKR 65,000',
-    allocationNumeric: 65000,
-    summary: 'Complete responsive onboarding website build (homepage, menu, gallery, Maps, WhatsApp) plus ongoing monthly maintenance.',
-    details: ['Delivered once at onboarding (not a monthly rebuild)', 'Mobile responsive menu & visual showcase', 'Technical health, security & menu updates'],
-  },
-  {
-    index: '03',
     title: 'Social Media Management & Publishing',
-    monthlyAllocation: 'PKR 45,000',
-    allocationNumeric: 45000,
     summary: 'Platform specific management, scheduling, copywriting and community monitoring across Instagram, Facebook, TikTok & YouTube.',
     details: ['Monthly editorial calendar & Stories planning', 'Tailored captions, hooks & hashtag architecture', 'Basic comment & message monitoring'],
   },
   {
-    index: '04',
+    index: '03',
     title: 'Performance Marketing Management',
-    monthlyAllocation: 'PKR 40,000',
-    allocationNumeric: 40000,
-    summary: 'Full funnel paid media strategy, audience setup, creative testing and optimisation across Meta Ads, TikTok & Google Ads.',
-    details: ['Karachi geo targeted customer acquisition', 'Engaged viewer & website retargeting', 'Starts Month 2 once organic assets are ready'],
+    summary: 'Full funnel paid ads strategy, audience setup, creative testing and optimisation across Meta Ads, TikTok & Google Ads.',
+    details: ['Karachi geo targeted customer acquisition', 'Engaged viewer & profile retargeting', 'Starts Month 2 once organic assets are ready'],
   },
   {
-    index: '05',
+    index: '04',
     title: 'SEO, GEO, AIO & Google Maps',
-    monthlyAllocation: 'PKR 35,000',
-    allocationNumeric: 35000,
     summary: 'Local Karachi search optimisation, Google Business Profile management, review guidance and AI discovery clarity.',
     details: ['Google Business Profile & Maps pin accuracy', 'Local search keywords & structured metadata', 'GEO & AIO business clarity across answer engines'],
   },
   {
-    index: '06',
+    index: '05',
     title: 'Branding & Graphic Design Consultancy',
-    monthlyAllocation: 'PKR 35,000',
-    allocationNumeric: 35000,
     summary: 'Cohesive orange and white brand identity guidelines, social templates, menu design, brochures, packaging concepts & campaign art.',
     details: ['Logo refinement & brand visual system', 'Print & digital collateral within agreed scope', 'Reasonable revision rounds per deliverable'],
   },
   {
-    index: '07',
+    index: '06',
     title: 'Influencer Marketing Coordination',
-    monthlyAllocation: 'PKR 25,000',
-    allocationNumeric: 25000,
     summary: 'Karachi food and lifestyle micro creator research, shortlisting, outreach, staggered 7 to 14 day visit scheduling & repost strategy.',
     details: ['Vetted on local audience fit & engagement', 'Coordinated soft launch & launch wave calendar', 'UGC amplification & performance tracking'],
   },
   {
-    index: '08',
+    index: '07',
     title: 'Strategy, Planning, DM Flow & Reporting',
-    monthlyAllocation: 'PKR 15,000',
-    allocationNumeric: 15000,
     summary: 'Launch sequencing, Instagram DM enquiry automation architecture (with human handover) and monthly analytics review.',
     details: ['5 phase launch orchestration & monthly pivots', 'Menu, hours & booking intake routing (no false confirmations)', 'Executive monthly report & next month plan'],
   },
 ];
 
 export const CH08_SEPARATE_EXPENSES = [
-  'Paid advertising spend (proposed PKR 70,000 to PKR 150,000 monthly paid directly to ad platforms)',
-  'Domain registration, website hosting, premium plugins & paid third party DM automation subscriptions',
+  'Standalone 3D Website build (quoted separately from 60,000 PKR to 250,000 PKR based on scope)',
+  'Ads Budget (proposed PKR 70,000 to PKR 150,000 monthly paid directly to ad platforms)',
+  'Domain registration, hosting fees, premium plugins & paid third party DM automation subscriptions',
   'Major influencer or celebrity fees, paid talent, event production and venue setup expenses',
   'Complimentary meals or hospitality costs during soft launch and creator visits',
   'Additional out of scope shoots, print production or applicable government taxes (all pre approved before incurring)',
 ];
 
 export const CH08_CLIENT_RESPONSIBILITIES = [
-  'Provide timely access to @one10cafe.khi, Meta Business Suite, domain registrar and brand feedback',
+  'Provide timely access to @one10cafe.khi, Meta Business Suite, Google Business Profile and brand feedback',
   'Confirm branch readiness, menu pricing updates, launch dates and complimentary tasting logistics',
   'Assign cafe floor staff to confirm table availability when DM booking enquiries are handed over',
-  'Fund approved paid ad budgets and external third party tools directly upon mutual sign off',
+  'Fund approved Ads Budget and external third party tools directly upon mutual sign off',
 ];
 
 export const CH08_CLOSING_STATEMENT =
