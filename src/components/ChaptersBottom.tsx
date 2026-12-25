@@ -432,20 +432,20 @@ export function ChaptersBottom({
         <div className="hazard-stripe" />
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
           <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.22em] text-[#F97316]">
-            Chapter 08 · Commercial Scope & Investment
+            Chapter 08 · Commercial Scope & Terms
           </p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase leading-[0.96] text-white balance-headline">
-            Monthly Retainer Investment, Standalone 3D Website Quote & Scope Terms
+            Monthly Retainer Scope, Standalone 3D Website & Engagement Terms
           </h2>
 
-          {/* Confirmed Monthly Retainer Banner */}
+          {/* Monthly Retainer Overview Banner (Pricing Hidden) */}
           <div className="mt-8 grid grid-cols-1 gap-4 border-2 border-[#EA580C] bg-[#141418] p-6 sm:p-8 lg:grid-cols-3 brutal-shadow-orange">
             <div>
               <p className="font-mono-tabular text-xs uppercase tracking-wider text-zinc-400">
-                Total Monthly Retainer Cost
+                Commercial Structure
               </p>
-              <p className="mt-1 font-mono-tabular text-3xl sm:text-4xl font-bold text-white">
-                {CH08_PRICING.monthlyFeeFormatted} <span className="text-lg font-normal text-zinc-400">/ mo</span>
+              <p className="mt-1 font-mono-tabular text-2xl sm:text-3xl font-bold text-white">
+                Monthly Retainer
               </p>
               <p className="mt-1 text-xs text-zinc-300">{CH08_PRICING.paymentTerms}</p>
             </div>
@@ -465,13 +465,13 @@ export function ChaptersBottom({
                 Ads Budget
               </p>
               <p className="mt-1 font-mono-tabular text-2xl sm:text-3xl font-bold text-white">
-                {CH08_PRICING.adBudgetMinFormatted} to {CH08_PRICING.adBudgetMaxFormatted} <span className="text-base font-normal text-zinc-400">/ mo</span>
+                Client Funded
               </p>
               <p className="mt-1 text-xs text-zinc-300">Direct platform spend starting Month 2</p>
             </div>
           </div>
 
-          {/* Standalone 3D Website Separate Quotation Block */}
+          {/* Standalone 3D Website Separate Scope Block */}
           <div className="mt-8 border-2 border-white bg-[#141418] p-6 sm:p-8 brutal-shadow-orange">
             <div className="flex flex-col gap-3 border-b border-zinc-700 pb-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -482,7 +482,7 @@ export function ChaptersBottom({
                   {CH08_STANDALONE_WEBSITE_QUOTE.title}
                 </h3>
               </div>
-              <div className="w-fit border-2 border-[#EA580C] bg-[#EA580C] px-4 py-2.5 font-mono-tabular text-base sm:text-lg font-bold text-white whitespace-nowrap shrink-0">
+              <div className="w-fit border-2 border-[#EA580C] bg-[#EA580C] px-4 py-2.5 font-mono-tabular text-sm sm:text-base font-bold uppercase tracking-wider text-white whitespace-nowrap shrink-0">
                 {CH08_STANDALONE_WEBSITE_QUOTE.priceRangeFormatted}
               </div>
             </div>
@@ -499,14 +499,14 @@ export function ChaptersBottom({
             </div>
           </div>
 
-          {/* Bundled Monthly Deliverables (01 to 07, Total Cost Only, No Itemized Prices) */}
+          {/* Bundled Monthly Deliverables (01 to 07, Zero Pricing Shown) */}
           <div className="mt-10 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-3xl font-extrabold uppercase text-white">
                 Included Monthly Deliverables (Items 01 to 07)
               </h3>
-              <span className="font-mono-tabular text-sm font-bold text-[#F97316]">
-                TOTAL RETAINER: {CH08_PRICING.monthlyFeeFormatted} / MONTH
+              <span className="font-mono-tabular text-xs sm:text-sm font-bold text-[#F97316]">
+                ALL 07 DISCIPLINES BUNDLED MONTHLY
               </span>
             </div>
 
@@ -548,10 +548,10 @@ export function ChaptersBottom({
                 Ads Budget
               </p>
               <h3 className="mt-2 font-display text-2xl font-extrabold uppercase text-white">
-                {CH08_PRICING.adBudgetMinFormatted} to {CH08_PRICING.adBudgetMaxFormatted} / Mo
+                Direct Client Ad Spend
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Funded directly by One 10 Cafe to Meta, TikTok and Google. Suggested start around {CH08_PRICING.adBudgetSuggestedStart} in Month 2, scaling toward {CH08_PRICING.adBudgetMaxFormatted} when campaign results justify expansion. Reviewed after 90 days.
+                Funded directly by One 10 Cafe to Meta, TikTok and Google starting in Month 2 once organic assets are ready, scaled progressively as campaign results justify expansion. Reviewed after 90 days.
               </p>
             </div>
 

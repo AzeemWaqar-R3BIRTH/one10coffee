@@ -13,9 +13,9 @@ export interface BookingFormState {
 }
 
 export const SCOPE_LABELS: Record<ScopeOption, string> = {
-  'full-retainer': 'Full Growth Retainer (PKR 310,000 / Month)',
+  'full-retainer': 'Full Growth Retainer (07 Monthly Disciplines)',
   'launch-content': 'Pre Launch & Staggered Creator Rollout Focus',
-  'custom-scope': 'Retainer + Separate 3D Website (60,000 PKR to 250,000 PKR)',
+  'custom-scope': 'Monthly Retainer + Separate 3D Website Scope',
 };
 
 export function createDefaultBrief(scope: ScopeOption): string {

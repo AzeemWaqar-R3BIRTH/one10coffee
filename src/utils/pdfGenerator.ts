@@ -761,15 +761,15 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   );
 
   // =========================================================================
-  // CHAPTER 08 · COMMERCIAL INVESTMENT & TERMS (PRICING REVEALED HERE ONLY)
+  // CHAPTER 08 · COMMERCIAL SCOPE & TERMS (PRICING HIDDEN)
   // =========================================================================
-  drawChapterHeader(8, 'Chapter 08 · Commercial Proposal', 'Retainer Total, Standalone 3D Website Quote & Ads Budget');
+  drawChapterHeader(8, 'Chapter 08 · Commercial Proposal', 'Retainer Scope, Standalone 3D Website & Ads Budget');
 
   drawCard({
     eyebrow: `${CH08_PRICING.billingModelLabel} · ${CH08_PRICING.paymentTerms}`,
-    heading: `Total Monthly Retainer Cost: ${CH08_PRICING.monthlyFeeFormatted} / Month`,
+    heading: 'Included Monthly Retainer Scope: 07 Core Marketing Disciplines',
     bodyParagraphs: [
-      'Includes all 7 integrated monthly marketing deliverables (Items 01 to 07) under one flat monthly fee, with no itemized breakdown required.',
+      'Includes all 7 integrated monthly marketing deliverables (Items 01 to 07) under one monthly retainer engagement. Commercial fee schedule is shared directly upon scope sign off.',
       `Ads Budget: ${CH08_PRICING.adBudgetRangeText}`,
     ],
     variant: 'dark',
@@ -798,8 +798,8 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   drawCardRow(
     {
       eyebrow: 'Ads Budget',
-      heading: `${CH08_PRICING.adBudgetMinFormatted} to ${CH08_PRICING.adBudgetMaxFormatted} / Mo`,
-      bodyParagraphs: [`Funded directly by client from Month 2. Suggested start ${CH08_PRICING.adBudgetSuggestedStart}, scaling only when justified by validated performance.`],
+      heading: 'Direct Client Ad Spend (Month 2 Onward)',
+      bodyParagraphs: ['Funded directly by client from Month 2 once organic assets are ready, scaled progressively when justified by validated performance.'],
       variant: 'ash',
     },
     {

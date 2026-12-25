@@ -159,9 +159,8 @@ test('Zero pricing appears in Chapters 01 to 07 data exports', () => {
   assert.equal(/PKR|375,000|310,000|1,125,000|445,000|525,000|70,000|150,000|60,000|250,000/i.test(combined), false);
 });
 
-test('Chapter 08 monthly retainer totals PKR 310,000 across 7 deliverables with no itemized pricing and separate 3D website quote', () => {
-  assert.equal(proposalData.CH08_PRICING.monthlyFeeNumeric, 310000);
-  assert.equal(proposalData.CH08_PRICING.monthlyFeeFormatted, 'PKR 310,000');
+test('All pricing is hidden across proposalData, Chapter 08 deliverables, and standalone 3D website scope', () => {
+  assert.equal(proposalData.SHOW_PRICING, false);
   assert.equal(proposalData.CH08_DELIVERABLES.length, 7);
   for (const item of proposalData.CH08_DELIVERABLES) {
     assert.equal(
@@ -169,15 +168,16 @@ test('Chapter 08 monthly retainer totals PKR 310,000 across 7 deliverables with 
       false,
       `Website Development must not appear inside monthly retainer: ${item.title}`,
     );
-    assert.equal(
-      /PKR|\d{2,3},000/i.test(`${item.title} ${item.summary} ${item.details.join(' ')}`),
-      false,
-      `Itemized pricing must not appear inside retainer deliverable ${item.index}`,
-    );
   }
-  assert.equal(proposalData.CH08_STANDALONE_WEBSITE_QUOTE.minPriceNumeric, 60000);
-  assert.equal(proposalData.CH08_STANDALONE_WEBSITE_QUOTE.maxPriceNumeric, 250000);
-  assert.equal(proposalData.CH08_STANDALONE_WEBSITE_QUOTE.priceRangeFormatted, '60,000 PKR to 250,000 PKR');
+  const allDataStrings = collectStrings(proposalData)
+    .filter((s) => !NON_VISIBLE_KEYS.test(s.key))
+    .map((s) => s.text)
+    .join(' ');
+  assert.equal(
+    /PKR|310,000|375,000|1,125,000|445,000|525,000|60,000|70,000|80,000|120,000|150,000|175,000|250,000/i.test(allDataStrings),
+    false,
+    'Hidden pricing numbers or PKR found in proposalData',
+  );
 });
 
 test('Zero cinema/FX camera terms and zero Paid Media label remain anywhere', () => {
@@ -288,8 +288,11 @@ test('PDF generator produces 9 to 16 pages, zero dashes, zero Ch 1..7 pricing, a
   const fullPdfText = pdf.extractedStrings.join(' ');
   assert.equal(/cinema|fx\s?line|sony fx/i.test(fullPdfText), false, 'Found cinema/FX term in PDF');
   assert.equal(/paid media/i.test(fullPdfText), false, 'Found "Paid Media" term in PDF');
-  assert.ok(fullPdfText.includes('PKR 310,000'), 'PDF must contain PKR 310,000 monthly total');
-  assert.ok(fullPdfText.includes('60,000 PKR to 250,000 PKR'), 'PDF must contain standalone 3D website quote');
+  assert.equal(
+    /PKR|310,000|375,000|1,125,000|445,000|525,000|60,000|70,000|80,000|120,000|150,000|175,000|250,000/i.test(fullPdfText),
+    false,
+    'Found hidden pricing numbers or PKR in PDF',
+  );
 
   assert.ok(pdf.externalUrls.includes(proposalData.CLIENT_CONFIG.instagramUrl));
   assert.ok(pdf.externalUrls.includes(proposalData.AGENCY_CONFIG.instagramUrl));
@@ -307,10 +310,10 @@ test('PDF generator produces 9 to 16 pages, zero dashes, zero Ch 1..7 pricing, a
   assert.ok(internalDests.length >= 16, `Expected >= 16 internal page jump annotations in PDF, got ${internalDests.length}`);
 });
 
-test('Only monthly costs appear everywhere with zero cumulative or combined totals', () => {
-  const cumulativeRegex = /1,125,000|445,000|525,000|Three Month Professional Service Investment/i;
+test('No pricing or cumulative totals appear anywhere in UI, booking links, or PDF', () => {
+  const hiddenPricingRegex = /PKR|310,000|375,000|1,125,000|445,000|525,000|60,000|70,000|80,000|120,000|150,000|175,000|250,000|Three Month Professional Service Investment/i;
   const pdf = buildProposalPdfDocument();
-  assert.equal(cumulativeRegex.test(pdf.extractedStrings.join(' ')), false, 'Found cumulative cost inside PDF');
+  assert.equal(hiddenPricingRegex.test(pdf.extractedStrings.join(' ')), false, 'Found pricing inside PDF');
 
   const filesToCheck = [
     'src/data/proposalData.ts',
@@ -321,6 +324,6 @@ test('Only monthly costs appear everywhere with zero cumulative or combined tota
   ];
   for (const rel of filesToCheck) {
     const content = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
-    assert.equal(cumulativeRegex.test(content), false, `Found cumulative cost in ${rel}`);
+    assert.equal(hiddenPricingRegex.test(content), false, `Found pricing in ${rel}`);
   }
 });

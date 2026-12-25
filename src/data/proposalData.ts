@@ -576,31 +576,27 @@ export const CH07_ACCOUNTABILITY_PILLARS = [
 export const CH07_DISCLAIMER =
   'Planning Ambition & Transparency Notice: Aspirational follower benchmarks (7,000 to 8,000 initial milestone; up to 20,000 within 12 months) are strategic planning targets, not contractual guarantees. Rex Media does not guarantee specific Google Search rankings, Google Maps positions, AI recommendations or footfall volumes, and never claims every online impression equals a walk in visit. Performance is evaluated transparently through campaign analytics and cafe team feedback.';
 
+export const SHOW_PRICING = false;
+
 export const CH08_PRICING = {
-  currency: 'PKR',
-  monthlyFeeFormatted: 'PKR 310,000',
-  monthlyFeeNumeric: 310000,
   billingModelLabel: 'Monthly Retainer Engagement',
-  initialCadenceNote: 'All 7 core marketing disciplines bundled under one flat monthly fee',
-  paymentTerms: 'Payable monthly in advance',
-  adBudgetMinFormatted: 'PKR 70,000',
-  adBudgetMaxFormatted: 'PKR 150,000',
-  adBudgetSuggestedStart: 'PKR 70,000 to PKR 80,000',
-  adBudgetRangeText: 'PKR 70,000 to PKR 150,000 per month (funded directly by client from Month 2)',
+  initialCadenceNote: 'All 7 core marketing disciplines bundled monthly',
+  paymentTerms: 'Commercial investment details shared upon scope sign off',
+  adBudgetRangeText: 'Funded directly by client from Month 2 based on mutually agreed campaign targets',
 };
 
 export const CH08_STANDALONE_WEBSITE_QUOTE: StandaloneWebsiteQuote = {
-  title: 'Separate 3D Website Quotation',
+  title: 'Separate 3D Website Scope',
   label: 'Standalone One Time Project Build (Excluded From Monthly Retainer)',
-  priceRangeFormatted: '60,000 PKR to 250,000 PKR',
-  minPriceNumeric: 60000,
-  maxPriceNumeric: 250000,
+  priceRangeFormatted: 'Separate Project Quote',
+  minPriceNumeric: 0,
+  maxPriceNumeric: 0,
   summary:
-    'Website development and digital infrastructure are quoted separately from the monthly marketing retainer. Final pricing spans from 60,000 PKR to 250,000 PKR depending on 3D scene depth, custom animations, menu interactivity and conversion integrations.',
+    'Website development and digital infrastructure are scoped and quoted separately from the monthly marketing retainer based on 3D scene depth, custom animations, menu interactivity and conversion integrations.',
   tiers: [
-    'Starter Interactive Build (From 60,000 PKR): Responsive hospitality showcase, digital menu, embedded Google Maps pin and direct WhatsApp ordering links.',
-    'Mid Tier Interactive Experience (120,000 PKR to 175,000 PKR): Custom motion choreography, curated gallery, enquiry routing and SEO/GEO/AIO schema markup.',
-    'Flagship 3D WebGL Website (Up to 250,000 PKR): Bespoke interactive 3D hero scene, spatial transitions, custom product showcases and full brand conversion architecture.',
+    'Starter Interactive Build: Responsive hospitality showcase, digital menu, embedded Google Maps pin and direct WhatsApp ordering links.',
+    'Mid Tier Interactive Experience: Custom motion choreography, curated gallery, enquiry routing and SEO/GEO/AIO schema markup.',
+    'Flagship 3D WebGL Website: Bespoke interactive 3D hero scene, spatial transitions, custom product showcases and full brand conversion architecture.',
   ],
 };
 
@@ -650,8 +646,8 @@ export const CH08_DELIVERABLES: ServiceDeliverable[] = [
 ];
 
 export const CH08_SEPARATE_EXPENSES = [
-  'Standalone 3D Website build (quoted separately from 60,000 PKR to 250,000 PKR based on scope)',
-  'Ads Budget (proposed PKR 70,000 to PKR 150,000 monthly paid directly to ad platforms)',
+  'Standalone 3D Website build (scoped and quoted separately based on selected interactive tier)',
+  'Ads Budget (paid directly to Meta, TikTok and Google based on mutually agreed monthly targets)',
   'Domain registration, hosting fees, premium plugins & paid third party DM automation subscriptions',
   'Major influencer or celebrity fees, paid talent, event production and venue setup expenses',
   'Complimentary meals or hospitality costs during soft launch and creator visits',

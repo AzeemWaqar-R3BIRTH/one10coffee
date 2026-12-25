@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { X, MessageCircle, Phone, Mail, Send, CheckCircle2, Copy, Check } from 'lucide-react';
-import { AGENCY_CONFIG, CH08_PRICING, CLIENT_CONFIG } from '../data/proposalData';
+import { AGENCY_CONFIG, CLIENT_CONFIG } from '../data/proposalData';
 import {
   buildComposedMessage,
   buildExternalContactLinks,
@@ -113,16 +113,16 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
           {/* Commercial Summary inside Modal */}
           <div className="grid grid-cols-1 gap-3 border-2 border-[#09090B] bg-[#F4F4F6] p-4 sm:grid-cols-3">
             <div>
-              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Monthly Retainer Total</p>
-              <p className="font-mono-tabular text-lg font-bold text-[#09090B]">{CH08_PRICING.monthlyFeeFormatted} / mo</p>
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Retainer Scope</p>
+              <p className="font-mono-tabular text-base font-bold text-[#09090B]">07 Monthly Disciplines</p>
             </div>
             <div>
               <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Ads Budget</p>
-              <p className="font-mono-tabular text-sm font-bold text-[#C2410C]">PKR 70,000 to 150,000 / mo</p>
+              <p className="font-mono-tabular text-sm font-bold text-[#C2410C]">Client Funded (Month 2+)</p>
             </div>
             <div>
-              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">Separate 3D Website</p>
-              <p className="font-mono-tabular text-sm font-bold text-[#09090B]">60,000 to 250,000 PKR</p>
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-zinc-600">3D Website Add On</p>
+              <p className="font-mono-tabular text-sm font-bold text-[#09090B]">Separate Project Scope</p>
             </div>
           </div>
 
